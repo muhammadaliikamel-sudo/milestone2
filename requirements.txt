@@ -1,0 +1,28 @@
+# Core RAG Framework - Updated for Python 3.12+
+llama-index>=0.10.5
+llama-index-core>=0.10.5
+
+# Vector Store
+llama-index-vector-stores-chroma>=0.1.0
+chromadb>=0.4.22
+
+# Embeddings
+llama-index-embeddings-huggingface>=0.1.0
+sentence-transformers>=2.3.1
+
+# Local LLM Integration
+llama-index-llms-ollama>=0.1.0
+ollama>=0.1.6
+
+# Utilities
+numpy>=1.24.3
+pandas>=2.0.3
+
+# For future milestones
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.3
+python-multipart>=0.0.6
+
+# Development
+python-dotenv>=1.0.0

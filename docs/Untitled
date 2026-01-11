@@ -1,0 +1,235 @@
+#  RAG Concepts Summary
+
+## What is RAG?
+
+**RAG (Retrieval-Augmented Generation)** is an AI architecture that enhances Large Language Models by providing them with relevant external information before generating responses.
+
+Instead of relying solely on training data, RAG allows LLMs to reference specific documents, making responses more accurate and up-to-date.
+
+---
+
+## Why RAG?
+
+### Problems with Standard LLMs:
+- **Knowledge Cutoff**: Only know data up to training date
+- **No Private Data**: Cannot access company/personal documents
+- **Hallucinations**: Sometimes generate incorrect information
+- **Static Knowledge**: Expensive to update through retraining
+
+### RAG Solutions:
+- ✅ Access to current and private information
+- ✅ Reduced hallucinations through grounded responses
+- ✅ Source attribution and verification
+- ✅ Cost-effective updates (just add documents)
+
+---
+
+## RAG Architecture
+
+RAG consists of three main phases:
+
+### 1. Indexing Phase (Done Once)
+
+```
+Documents → Split into chunks → Create embeddings → Store in vector database
+```
+
+**Components:**
+- **Documents**: Your knowledge base (PDFs, text files, web pages)
+- **Text Splitter**: Breaks documents into manageable chunks (200-500 tokens)
+- **Embedding Model**: Converts text to numerical vectors
+- **Vector Store**: Database optimized for similarity search (ChromaDB, FAISS, Pinecone)
+
+### 2. Retrieval Phase (Per Query)
+
+```
+User Query → Embed query → Search vector DB → Return top-k relevant chunks
+```
+
+**Process:**
+- User asks a question
+- Question is converted to vector embedding
+- Vector database finds most similar document chunks
+- Top 3-5 most relevant chunks are retrieved
+
+### 3. Generation Phase (Per Query)
+
+```
+Query + Retrieved docs → Augmented prompt → LLM → Generated answer
+```
+
+**Process:**
+- Combine user question with retrieved documents
+- Send augmented prompt to LLM
+- LLM generates answer based on context
+- Return answer to user
+
+---
+
+## Key Concepts
+
+### Embeddings
+Numerical representations of text that capture semantic meaning.
+
+```
+"Python is a programming language" → [0.234, -0.567, 0.891, ...]
+```
+
+Similar meanings produce similar vectors, enabling semantic search.
+
+### Vector Database
+Specialized database for storing and searching embeddings efficiently.
+
+**Popular Options:**
+- ChromaDB (simple, local)
+- FAISS (fast, by Meta)
+- Pinecone (cloud, scalable)
+- Weaviate (production-ready)
+
+### Semantic Search
+Search by meaning rather than exact keywords.
+
+Example:
+- Query: "Who invented Python?"
+- Matches: "Guido van Rossum created Python" ✅
+- Traditional keyword search might miss this!
+
+---
+
+## RAG vs Alternatives
+
+| Feature | RAG | Fine-tuning | Prompt Engineering |
+|---------|-----|-------------|-------------------|
+| Cost | Low | High | Very Low |
+| Setup Time | Hours | Days/Weeks | Minutes |
+| Update Data | Easy | Requires Retraining | N/A |
+| Accuracy | High | Very High | Medium |
+| Best For | Dynamic knowledge | Specific tasks | General queries |
+
+---
+
+## RAG Workflow Example
+
+**Scenario**: User asks about company policies
+
+```
+1. INDEXING (One-time setup)
+   - Company handbook PDF → Split into 100 chunks
+   - Each chunk → Embedding vector
+   - Store in ChromaDB
+
+2. USER QUERY
+   "What is the vacation policy?"
+
+3. RETRIEVAL
+   - Convert query to embedding
+   - Search ChromaDB
+   - Find top 3 relevant chunks:
+     * "Employees receive 15 days vacation..."
+     * "Vacation requests must be submitted..."
+     * "Unused vacation days can be carried..."
+
+4. GENERATION
+   - Prompt: "Based on: [retrieved chunks], answer: What is the vacation policy?"
+   - LLM Response: "According to the company handbook, employees receive 15 days of vacation annually..."
+```
+
+---
+
+## Implementation Technologies
+
+### For Our Milestone 2:
+
+**LLM**: Ollama (local LLM runner)
+- Runs models like Llama, Mistral, DeepSeek locally
+- No API costs
+- Privacy-friendly
+
+**Indexing Framework**: LlamaIndex
+- Simple Python library for RAG
+- Handles document loading, chunking, embedding
+- Built-in vector store integrations
+
+**Vector Store**: ChromaDB
+- Easy to use
+- Runs locally
+- Persistent storage
+- Good for development
+
+**Embeddings**: sentence-transformers (via LlamaIndex)
+- Open-source embedding models
+- No API costs
+- Good quality
+
+---
+
+## RAG Challenges and Solutions
+
+### Challenge 1: Poor Retrieval Quality
+**Problem**: Wrong documents retrieved
+
+**Solutions**:
+- Improve chunk size (experiment with 200-500 tokens)
+- Use better embedding models
+- Add metadata filtering
+- Retrieve more documents (top-5 instead of top-3)
+
+### Challenge 2: Context Window Limits
+**Problem**: Too much text for LLM
+
+**Solutions**:
+- Retrieve fewer, more relevant chunks
+- Use models with larger context windows
+- Implement document summarization
+
+### Challenge 3: Hallucinations Persist
+**Problem**: LLM ignores retrieved context
+
+**Solutions**:
+- Stronger system prompts
+- Use more capable LLMs
+- Add citation requirements
+- Implement answer verification
+
+---
+
+## Real-World Use Cases
+
+1. **Customer Support**: Answer questions from product documentation
+2. **Internal Knowledge Base**: Search company wikis and reports
+3. **Legal Research**: Query case law and regulations
+4. **Medical Information**: Reference clinical guidelines
+5. **Code Assistant**: Search documentation and examples
+
+---
+
+## Key Takeaways
+
+1. RAG combines retrieval and generation for better LLM responses
+2. Embeddings enable semantic search beyond keyword matching
+3. Vector databases store and search embeddings efficiently
+4. RAG is cost-effective compared to fine-tuning
+5. Three phases: Index → Retrieve → Generate
+6. Source attribution reduces hallucinations
+7. Works with any LLM and document type
+
+---
+
+## Next Steps in Our Journey
+
+✅ Understand RAG concepts (Done!)
+- Install Ollama and download a local LLM
+- Create sample documents for our knowledge base
+- Write Python script to interact with LLM
+- Implement document indexing
+- Build simple RAG pipeline
+- Test and document results
+
+---
+
+## References
+
+- LlamaIndex Documentation: https://docs.llamaindex.ai/
+- Ollama: https://ollama.ai/
+- ChromaDB: https://www.trychroma.com/
+- Understanding Embeddings: https://platform.openai.com/docs/guides/embeddings

@@ -1,0 +1,17 @@
+# Core RAG Framework
+llama-index==0.10.11
+
+# LLM Integration
+llama-index-llms-ollama==0.1.3
+ollama==0.1.7
+
+# Embeddings
+llama-index-embeddings-huggingface==0.1.4
+sentence-transformers==2.3.1
+
+# Vector Store
+llama-index-vector-stores-chroma==0.1.6
+chromadb==0.4.22
+
+# Utilities
+python-dotenv==1.0.0
